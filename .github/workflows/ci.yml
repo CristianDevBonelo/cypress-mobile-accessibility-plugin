@@ -1,0 +1,72 @@
+
+---
+
+# `lib/appiumClient.js`  
+# CristianDev
+
+```js
+/**
+ * appiumClient.js
+ * ----------------
+ * Cliente ligero para crear y cerrar sesiones Appium con WebdriverIO.
+ * Comentarios orientados a un producto profesional: manejo de errores,
+ * posibilidad de sesión persistente y opciones de configuración.
+ */
+
+const { remote } = require('webdriverio');
+
+let singletonClient = null;
+
+async function createSession(options = {}) {
+  // Si ya existe una sesión válida, la devolvemos (mejora rendimiento en CI).
+  if (singletonClient && singletonClient.sessionId) {
+    return singletonClient;
+  }
+
+  const {
+    platform = 'android',
+    deviceName = platform === 'android' ? 'Android Emulator' : 'iPhone Simulator',
+    platformVersion = '',
+    app = '',
+    automationName = platform === 'android' ? 'UiAutomator2' : 'XCUITest',
+    host = 'localhost',
+    port = 4723,
+  } = options;
+
+  const caps = {
+    platformName: platform,
+    deviceName,
+    platformVersion,
+    app,
+    automationName,
+    // Añadir caps extendidas según sea necesario (udid, avd, etc.)
+  };
+
+  const client = await remote({
+    protocol: 'http',
+    hostname: host,
+    port,
+    path: '/wd/hub',
+    logLevel: 'error',
+    capabilities: caps,
+  });
+
+  // Guardar en singleton para reuso.
+  singletonClient = client;
+  return client;
+}
+
+async function deleteSession() {
+  if (!singletonClient) return;
+  try {
+    await singletonClient.deleteSession();
+  } catch (err) {
+    // En producción se haría logging estructurado.
+  }
+  singletonClient = null;
+}
+
+module.exports = {
+  createSession,
+  deleteSession
+};

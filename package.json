@@ -1,0 +1,37 @@
+{
+  "name": "cypress-mobile-accessibility-plugin",
+  "version": "1.0.0",
+  "description": "Plugin profesional para integrar comprobaciones de accesibilidad móvil en Cypress mediante Appium (Android/iOS).",
+  "main": "index.js",
+  "scripts": {
+    "test": "cypress open",
+    "test:run": "cypress run",
+    "start:appium": "appium",
+    "lint": "echo \"No linter configured. Añadir eslint si lo desea.\""
+  },
+  "keywords": [
+    "cypress",
+    "appium",
+    "accessibility",
+    "wcag",
+    "mobile",
+    "testing"
+  ],
+  "author": "Cristian Bonelo",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.4.0",
+    "cypress": "^12.0.0",
+    "cypress-xpath": "^2.0.1",
+    "jimp": "^0.16.13",
+    "webdriverio": "^8.45.0"
+  },
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "appium": "^2.19.0"
+  }
+}
